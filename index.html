@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Intelligence Crisis | Simulation GBL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="scanline"></div>
+    <div id="vignette"></div>
+
+    <header class="top-bar">
+        <div class="brand">Nusantara Retail Group <span class="sys-span">SYS_ID: DW_PROD_091</span></div>
+        <div class="threat-level">STATUS: <span id="threat-indicator" class="blink text-amber">CRITICAL INCIDENT</span>
+        </div>
+    </header>
+
+    <main id="app-container">
+
+        <!-- ================= INTRO ================= -->
+        <section id="screen-intro" class="screen active">
+            <div class="terminal-box">
+                <div class="terminal-header">INCIDENT_REPORT.log</div>
+                <div class="terminal-body" id="intro-typing-container">
+                    <!-- Typing effect will go here -->
+                </div>
+                <div class="action-row hidden" id="intro-action">
+                    <button class="btn-primary" onclick="startGame()">AUTHORIZE ACCESS & BEGIN DIAGNOSIS</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ROUND 1: 4V DIAGNOSIS ================= -->
+        <section id="screen-round1" class="screen hidden">
+            <div class="round-header">
+                <h2>RONDE 1: DIAGNOSA 4V</h2>
+                <p>Identifikasi masalah ke dalam dimensi 4V (Volume, Velocity, Variety, Veracity).</p>
+            </div>
+
+            <div class="r1-container">
+                <div class="r1-statements">
+                    <div class="r1-item" data-id="1">
+                        <div class="item-text">"200+ gerai mengirim data transaksi bersamaan — jutaan baris per jam"
+                        </div>
+                        <select class="r1-select" onchange="checkR1Complete()">
+                            <option value="">-- Pilih 4V --</option>
+                            <option value="Volume">Volume</option>
+                            <option value="Velocity">Velocity</option>
+                            <option value="Variety">Variety</option>
+                            <option value="Veracity">Veracity</option>
+                        </select>
+                    </div>
+                    <div class="r1-item" data-id="2">
+                        <div class="item-text">"Real-time feed mobile app + batch dari POS lama tidak sinkron"</div>
+                        <select class="r1-select" onchange="checkR1Complete()">
+                            <option value="">-- Pilih 4V --</option>
+                            <option value="Volume">Volume</option>
+                            <option value="Velocity">Velocity</option>
+                            <option value="Variety">Variety</option>
+                            <option value="Veracity">Veracity</option>
+                        </select>
+                    </div>
+                    <div class="r1-item" data-id="3">
+                        <div class="item-text">"Format CSV, JSON, Excel masuk bersamaan tanpa standarisasi"</div>
+                        <select class="r1-select" onchange="checkR1Complete()">
+                            <option value="">-- Pilih 4V --</option>
+                            <option value="Volume">Volume</option>
+                            <option value="Velocity">Velocity</option>
+                            <option value="Variety">Variety</option>
+                            <option value="Veracity">Veracity</option>
+                        </select>
+                    </div>
+                    <div class="r1-item" data-id="4">
+                        <div class="item-text">"POS lama di 40 gerai memiliki bug yang menghasilkan angka ganda"</div>
+                        <select class="r1-select" onchange="checkR1Complete()">
+                            <option value="">-- Pilih 4V --</option>
+                            <option value="Volume">Volume</option>
+                            <option value="Velocity">Velocity</option>
+                            <option value="Variety">Variety</option>
+                            <option value="Veracity">Veracity</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="r1-critical-q">
+                    <h3>🔍 Pertanyaan Kritis</h3>
+                    <p>Dari keempat V tersebut, mana yang paling berbahaya jika sempat masuk ke dalam Data Warehouse dan
+                        mengapa?</p>
+                    <textarea id="r1-reasoning" rows="3" placeholder="Ketik alasan tim Anda di sini..."
+                        oninput="checkR1Complete()"></textarea>
+                </div>
+            </div>
+
+            <div class="action-row">
+                <button class="btn-primary" id="btn-submit-r1" onclick="submitRound1()" disabled>SUBMIT
+                    DIAGNOSIS</button>
+            </div>
+        </section>
+
+        <!-- ================= ROUND 2: DATA PIPELINE ================= -->
+        <section id="screen-round2" class="screen hidden">
+            <div class="round-header">
+                <h2>RONDE 2: LACAK PIPELINE</h2>
+                <p>Data ganda (Veracity issue) menembus sistem. Keputusan kritis diperlukan di lapisan pipeline.</p>
+            </div>
+
+            <div class="pipeline-visual">
+                <div class="pipe-node">Sumber Data<br><small>(POS & App)</small></div>
+                <div class="pipe-arrow">➔</div>
+                <div class="pipe-node">Ingestion<br>Layer</div>
+                <div class="pipe-arrow">➔</div>
+                <div class="pipe-node highlight-warning">Processing /<br>Validation</div>
+                <div class="pipe-arrow">➔</div>
+                <div class="pipe-node">Data Warehouse<br><small>(Vendor)</small></div>
+                <div class="pipe-arrow">➔</div>
+                <div class="pipe-node">Dashboard<br>CEO</div>
+            </div>
+
+            <div class="r2-scenario terminal-box">
+                <p><strong>🚨 SITUASI:</strong> Validation step di Processing Layer butuh waktu lama untuk memfilter
+                    data ganda dari POS lama. Waktu load ke Data Warehouse jadi tertunda. CEO sedang menunggu laporan
+                    pagi ini.</p>
+                <p>Tim Anda harus memilih satu skenario penanganan (Trade-off):</p>
+            </div>
+
+            <div class="r2-options">
+                <label class="r2-card" onclick="selectR2('A')">
+                    <input type="radio" name="r2_choice" value="A">
+                    <div class="card-content">
+                        <h3>OPSI A: Lanjutkan Tanpa Filter</h3>
+                        <p class="consequence">Data kotor masuk DW. Dashboard tersedia cepat tapi angkanya salah
+                            (revenue ganda).</p>
+                    </div>
+                </label>
+                <label class="r2-card" onclick="selectR2('B')">
+                    <input type="radio" name="r2_choice" value="B">
+                    <div class="card-content">
+                        <h3>OPSI B: Tunda & Validasi Dulu</h3>
+                        <p class="consequence">Dashboard batal update pagi ini. CEO marah harus menunggu, tapi keamanan
+                            dan validitas data terjamin.</p>
+                    </div>
+                </label>
+                <label class="r2-card" onclick="selectR2('C')">
+                    <input type="radio" name="r2_choice" value="C">
+                    <div class="card-content">
+                        <h3>OPSI C: Load Sebagian Saja</h3>
+                        <p class="consequence">Hanya load data aplikasi (valid), data POS lama ditunda. Dashboard hanya
+                            berisi 60% data (bisa menyesatkan).</p>
+                    </div>
+                </label>
+            </div>
+
+            <div class="action-row" style="margin-top: 2rem;">
+                <button class="btn-primary" id="btn-submit-r2" onclick="submitRound2()" disabled>EXECUTE
+                    DECISION</button>
+            </div>
+        </section>
+
+        <!-- ================= ROUND 3: INVESTIGASI DATA WAREHOUSE ================= -->
+        <section id="screen-round3" class="screen hidden">
+            <div class="round-header">
+                <h2>RONDE 3: INVESTIGASI DATA WAREHOUSE</h2>
+                <p>CEO bertanya: "Bukankah kita pakai Data Warehouse dari vendor mahal? Harusnya datanya di sana sudah
+                    pasti benar dong!"</p>
+            </div>
+
+            <div class="r3-table-container">
+                <table class="r3-table">
+                    <thead>
+                        <tr>
+                            <th>Pernyataan / Parameter</th>
+                            <th class="text-center">Tanggung Jawab VENDOR</th>
+                            <th class="text-center">Tanggung Jawab INTERNAL</th>
+                        </tr>
+                    </thead>
+                    <tbody id="r3-tbody">
+                        <tr>
+                            <td>Infrastruktur DW tersedia 99.9% uptime</td>
+                            <td class="text-center"><input type="radio" name="tj_1" value="vendor"
+                                    onchange="checkR3Complete()"></td>
+                            <td class="text-center"><input type="radio" name="tj_1" value="internal"
+                                    onchange="checkR3Complete()"></td>
+                        </tr>
+                        <tr>
+                            <td>Data yang masuk ke DW sudah bersih dan valid</td>
+                            <td class="text-center"><input type="radio" name="tj_2" value="vendor"
+                                    onchange="checkR3Complete()"></td>
+                            <td class="text-center"><input type="radio" name="tj_2" value="internal"
+                                    onchange="checkR3Complete()"></td>
+                        </tr>
+                        <tr>
+                            <td>Definisi metric 'Revenue' konsisten di seluruh laporan</td>
+                            <td class="text-center"><input type="radio" name="tj_3" value="vendor"
+                                    onchange="checkR3Complete()"></td>
+                            <td class="text-center"><input type="radio" name="tj_3" value="internal"
+                                    onchange="checkR3Complete()"></td>
+                        </tr>
+                        <tr>
+                            <td>Query performa tidak lambat meski data ratusan juta baris</td>
+                            <td class="text-center"><input type="radio" name="tj_4" value="vendor"
+                                    onchange="checkR3Complete()"></td>
+                            <td class="text-center"><input type="radio" name="tj_4" value="internal"
+                                    onchange="checkR3Complete()"></td>
+                        </tr>
+                        <tr>
+                            <td>Tidak ada duplikasi record kotor (Deduplication Logic)</td>
+                            <td class="text-center"><input type="radio" name="tj_5" value="vendor"
+                                    onchange="checkR3Complete()"></td>
+                            <td class="text-center"><input type="radio" name="tj_5" value="internal"
+                                    onchange="checkR3Complete()"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="action-row" style="margin-top: 2rem;">
+                <button class="btn-primary" id="btn-submit-r3" onclick="submitRound3()" disabled>FINALIZE
+                    INVESTIGATION</button>
+            </div>
+        </section>
+
+        <!-- ================= RESULT / DEBRIEF ================= -->
+        <section id="screen-result" class="screen hidden">
+            <div class="result-box">
+                <h1 class="text-green blink-slow">INCIDENT RESOLVED</h1>
+                <p>Simulasi krisis telah selesai. Berikut adalah kesimpulan utama Anda sebagai Tim Data:</p>
+
+                <div class="insight-cards">
+                    <div class="insight-card">
+                        <div class="insight-icon">1</div>
+                        <h3>4V & Veracity</h3>
+                        <p><strong>Veracity (Kebenaran Data)</strong> adalah yang paling kritis. Data sekotor apapun
+                            jika masuk ke DW akan sangat mahal dan sulit untuk dibersihkan kemudian.</p>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-icon">2</div>
+                        <h3>Pipeline Trade-off</h3>
+                        <p>Pipeline bukan sekedar pipa data, melainkan pos satpam (checkpoint). <strong>Trade-off antara
+                                kecepatan vs kualitas</strong> adalah keputusan bisnis nyata, seringkali kita harus
+                            menunda update demi menjaga angka tetap valid.</p>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-icon">3</div>
+                        <h3>Garbage In, Garbage Out</h3>
+                        <p>Vendor DW hanya menyediakan platform infrastruktur (uptime, storage, query engine). Merekrut
+                            vendor semahal apapun <strong>tidak membebaskan tim internal dari kewajiban</strong>
+                            membersihkan data lewat Pipeline dan Business Logic.</p>
+                    </div>
+                </div>
+
+                <div class="report-summary">
+                    <h3>Report Penilaian Keputusan</h3>
+                    <div id="final-report-content"></div>
+                </div>
+
+                <button class="btn-outline" onclick="location.reload()" style="margin-top: 2rem;">REBOOT
+                    SIMULATION</button>
+            </div>
+        </section>
+
+        <!-- MODAL FEEDBACK -->
+        <div id="feedback-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2 id="modal-title">System Feedback</h2>
+                <div id="modal-body" class="modal-body"></div>
+                <button class="btn-primary mt-4" onclick="closeModal()">Lanjutkan</button>
+            </div>
+        </div>
+
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
